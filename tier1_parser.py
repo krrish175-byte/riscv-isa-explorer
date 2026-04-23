@@ -75,3 +75,31 @@ def find_multi_extension_instructions(instructions: list) -> list:
     shared = [i for i in instructions if len(i["extensions"]) > 1]
     # Sort by number of extensions descending
     return sorted(shared, key=lambda x: len(x["extensions"]), reverse=True)
+
+def get_extension_stats(instructions: list, groups: dict) -> dict:
+    """
+    Computes various insights about the instruction set.
+    """
+    multi = find_multi_extension_instructions(instructions)
+    most_shared = multi[0]["mnemonic"] if multi else "None"
+    most_shared_count = len(multi[0]["extensions"]) if multi else 0
+    
+    # Most connected extension (shares most instructions with others)
+    connections = {}
+    for instr in multi:
+        for ext in instr["extensions"]:
+            connections[ext] = connections.get(ext, 0) + 1
+    
+    most_conn = sorted(connections.items(), key=lambda x: x[1], reverse=True)
+    top_ext = most_conn[0][0] if most_conn else "None"
+    top_ext_count = most_conn[0][1] if most_conn else 0
+
+    return {
+        "total_instructions": len(instructions),
+        "total_extensions": len(groups),
+        "most_shared_mnemonic": most_shared,
+        "most_shared_count": most_shared_count,
+        "most_connected_extension": top_ext,
+        "connection_count": top_ext_count,
+        "deprecated_total": sum(1 for i in instructions if i.get("deprecated"))
+    }

@@ -107,8 +107,18 @@ def cross_reference(instr_json_path: str, adoc_dir: str):
             norm_json[norm] = []
         norm_json[norm].append(tag)
 
-    norm_manual = {}
+    # Filtering Manual Tags to reduce noise
+    filtered_manual = set()
+    blacklist = {"extension", "high", "access", "lui", "zero", "zeroed", "zeroes", "zeroing", "zeroness", "zeroth"}
     for tag in manual_tags:
+        clean = tag.strip('_').lower()
+        # Filter out obvious false positives and internal anchors with many underscores
+        if clean in blacklist or len(clean) < 1 or clean.count('_') > 2:
+            continue
+        filtered_manual.add(tag)
+
+    norm_manual = {}
+    for tag in filtered_manual:
         norm = normalize(tag)
         if norm not in norm_manual:
             norm_manual[norm] = []
@@ -128,11 +138,19 @@ def cross_reference(instr_json_path: str, adoc_dir: str):
             if orig.lower() != norm:
                 notes.append((orig, norm))
 
+    # Identify "High Interest Candidates" from Manual Only
+    # These are tags that start with 'z' or 'v' and look like real extensions
+    candidates = [m for m in manual_only if m.startswith(('z', 'v')) and '_' not in m]
+
     return {
         "matched": matched,
         "json_only": json_only,
         "manual_only": manual_only,
-        "summary": f"{len(matched)} matched, {len(json_only)} in JSON only, {len(manual_only)} in manual only",
+        "matched_count": len(matched),
+        "json_only_count": len(json_only),
+        "manual_only_count": len(manual_only),
+        "candidates": sorted(candidates),
+        "summary": f"{len(matched)} matched, {len(json_only)} in JSON only, {len(manual_only)} in manual (after filtering)",
         "normalization_notes": sorted(list(set(notes)))
     }
 
@@ -141,26 +159,31 @@ def print_cross_reference_report(result: dict, output_path: str = "output/cross_
     Generates a report of the cross-reference results.
     """
     lines = []
-    lines.append("="*40)
-    lines.append("RISC-V Extension Cross-Reference Report")
-    lines.append("="*40)
+    lines.append("="*60)
+    lines.append("RISC-V Extension Cross-Reference & Reconciliation Report")
+    lines.append("="*60)
     lines.append(f"\nSUMMARY: {result['summary']}\n")
 
-    lines.append("MATCHED EXTENSIONS:")
+    lines.append("MATCHED EXTENSIONS (Perfect Sync):")
     for m in result['matched']:
         lines.append(f"  - {m}")
 
-    lines.append("\nJSON ONLY (NOT IN MANUAL):")
+    lines.append("\nJSON ONLY - POTENTIAL UNLINKED TAGS (Primary Reconciliation Target):")
+    lines.append("(Present in metadata but not found in manual sources)")
     for j in result['json_only']:
         lines.append(f"  - {j}")
 
-    lines.append("\nMANUAL ONLY (NOT IN JSON):")
-    for m in result['manual_only']:
-        lines.append(f"  - {m}")
+    lines.append("\nHIGH-INTEREST CANDIDATES FROM MANUAL (Manual Only):")
+    lines.append("(Tags found in manual that may need JSON encoding entries)")
+    for c in result['candidates']:
+        lines.append(f"  - {c}")
 
-    lines.append("\nNORMALIZATION NOTES:")
-    for orig, norm in result['normalization_notes']:
-        lines.append(f"  {orig} -> {norm}")
+    lines.append("\nALL OTHER MANUAL REFERENCES (Potential False Positives/Internal Labels):")
+    others = sorted(list(set(result['manual_only']) - set(result['candidates'])))
+    for m in others[:20]: # Limit noise in display
+        lines.append(f"  - {m}")
+    if len(others) > 20:
+        lines.append(f"  ... and {len(others)-20} more internal labels.")
 
     content = "\n".join(lines)
     Path(os.path.dirname(output_path)).mkdir(parents=True, exist_ok=True)

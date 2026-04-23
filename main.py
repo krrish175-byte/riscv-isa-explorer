@@ -9,7 +9,8 @@ from tier1_parser import (
     parse_instructions, 
     group_by_extension, 
     print_summary_table, 
-    find_multi_extension_instructions
+    find_multi_extension_instructions,
+    get_extension_stats
 )
 from tier2_crossref import (
     cross_reference, 
@@ -31,6 +32,14 @@ def run_tier1(json_path):
     groups = group_by_extension(instrs)
     summary = print_summary_table(groups)
     print("Summary table generated in output/summary_table.txt")
+    
+    stats = get_extension_stats(instrs, groups)
+    print(f"\n--- ISA Statistics ---")
+    print(f"Total Instructions: {stats['total_instructions']}")
+    print(f"Unique Extensions:  {stats['total_extensions']}")
+    print(f"Most Shared:        {stats['most_shared_mnemonic']} ({stats['most_shared_count']} groups)")
+    print(f"Most Connected Ext: {stats['most_connected_extension']} ({stats['connection_count']} overlaps)")
+    print(f"Deprecated Count:   {stats['deprecated_total']}")
     
     multi = find_multi_extension_instructions(instrs)
     print(f"Found {len(multi)} instructions belonging to multiple extensions.")

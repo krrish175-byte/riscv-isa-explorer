@@ -1,7 +1,7 @@
 ```mermaid
 graph TD
   subgraph Crypto ["Crypto Extensions"]
-    rv_zkn, rv32_zkne, rv_zbkx, rv_zk, rv32_zk, rv32_zkn, rv32_zknd, rv_zbkc, rv_zks, rv_zbkb
+    rv_zks, rv32_zkn, rv_zbkb, rv_zbkc, rv_zbkx, rv32_zkne, rv_zk, rv32_zk, rv_zkn, rv32_zknd
   end
   rv32_zk --- rv32_zkn
   rv32_zk --- rv32_zknd

@@ -56,6 +56,16 @@ Certain instructions like `andn` belong to 5+ extensions simultaneously (e.g., `
 ### Relationship Graphing
 An edge is created between two extensions if they share at least one instruction. For the Mermaid visualization, a filter is applied (minimum 2 shared instructions) to keep the diagram readable.
 
+## Why This Matters to the LFX Project
+
+The RISC-V Mentorship project brief notes that over 100 extension tags from the `riscv-opcodes` metadata currently remain unlinked due to naming mismatches or missing manual references. 
+
+This tool directly addresses that problem. By running our **Reconciliation Analysis**, we have identified:
+- **32 Extensions in JSON** (e.g., `zicbo`, `zbp`) that are unlinked and do not appear in the manual under known aliases.
+- **High-Interest Candidates in Manual** (e.g., `zaamo`, `zfinx`) that appear in the documentation but lack corresponding entries in the instruction metadata.
+
+This surfaces the exact "coverage gap" that the mentorship aims to resolve, providing a prioritized TODO list for the reconciliation task.
+
 ## Sample Output
 
 ### Summary Table (`output/summary_table.txt`)

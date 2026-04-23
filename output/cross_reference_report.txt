@@ -1,10 +1,10 @@
-========================================
-RISC-V Extension Cross-Reference Report
-========================================
+============================================================
+RISC-V Extension Cross-Reference & Reconciliation Report
+============================================================
 
-SUMMARY: 53 matched, 32 in JSON only, 311 in manual only
+SUMMARY: 53 matched, 32 in JSON only, 232 in manual (after filtering)
 
-MATCHED EXTENSIONS:
+MATCHED EXTENSIONS (Perfect Sync):
   - a
   - c
   - d
@@ -59,7 +59,8 @@ MATCHED EXTENSIONS:
   - zvksed
   - zvksh
 
-JSON ONLY (NOT IN MANUAL):
+JSON ONLY - POTENTIAL UNLINKED TAGS (Primary Reconciliation Target):
+(Present in metadata but not found in manual sources)
   - c_d
   - c_f
   - d_zfa
@@ -93,133 +94,39 @@ JSON ONLY (NOT IN MANUAL):
   - zvqldot8i
   - zvzip
 
-MANUAL ONLY (NOT IN JSON):
-  - high_access
-  - lui
-  - rva20
-  - rva22
-  - rva23
-  - rvb23
-  - ssamoswap
-  - w_sex
-  - x_sz
+HIGH-INTEREST CANDIDATES FROM MANUAL (Manual Only):
+(Tags found in manual that may need JSON encoding entries)
   - za
   - za128rs
   - za64rs
   - zaamo
   - zabc
-  - zabha_amocas
-  - zabha_rd_sign_extension
-  - zabha_rs1_align_addr
   - zabrocki
-  - zacas_amocas_mem_op_fail_aq_rl
-  - zacas_amocas_mem_op_success_aq_rl
-  - zacas_amocas_rs1_addr_alignment
-  - zacas_amocas_w_permission
-  - zacas_rv32_amocas
-  - zacas_rv64_amocas
-  - zalasr_atomic_ordered
-  - zalasr_builds_on_amo
-  - zalasr_def
-  - zalasr_ignore_rs2_upper
-  - zalasr_misaligned_exception
-  - zalasr_misaligned_pma_relax
-  - zalasr_misaligned_single_op
-  - zalasr_natural_align
-  - zalasr_signext_rd
   - zalrsc
   - zam
   - zama
   - zama16b
-  - zama16b_pma_mag_req
   - zandijk
   - zars
-  - zawrs_exec_resume_rules
-  - zawrs_priv_illegal_instr_excp
-  - zawrs_stall_terminate
-  - zawrs_virtual_instr_excp
-  - zawrs_wrs
   - zb
-  - zba_slli_uw_function
-  - zbb_orc_b_semantics
-  - zbb_rotate_semantics
-  - zbb_sign_zero_extension_function
-  - zbc_clmul_clmulh_results
-  - zbc_clmulr_results
   - zbk
-  - zbkx_indexing_behavior
-  - zbkx_lookup_table_model
-  - zbs_single_bit_functionality
   - zc
-  - zc_fp_regs
   - zca
-  - zca_align16
-  - zca_hints
-  - zca_illegal
-  - zca_no_misaligned
-  - zca_offsets_mul2
-  - zca_regs8
   - zcd
   - zce
   - zcf
   - zclsd
-  - zcmop_enc
-  - zcmop_instr_write
-  - zcmop_op
-  - zcmp_bus_fault
-  - zcmp_pop_sp_commit
-  - zcmp_push_sp_commit
-  - zcmp_reexecute
-  - zcmp_trap
-  - zcmt_endian
-  - zcmt_entry_sz
-  - zcmt_fetch
-  - zcmt_table
-  - zcmt_trap
   - zd
   - zdinx
-  - zdinx_d_instrs
-  - zdinx_endianness
-  - zdinx_x0_read
-  - zdinx_x0_write
-  - zdinx_x_reg_pair
-  - zdinx_x_regs
-  - zero
-  - zero_basedon_xenvcfg
-  - zero_offset
-  - zero_op
-  - zero_specified_block
-  - zero_unaligned
-  - zeroed
-  - zeroes
-  - zeroing
   - zeroization
   - zeroized
-  - zeroness
   - zeros
-  - zeroth
   - zext
-  - zext_h
-  - zext_h_op
-  - zext_h_rv32_enc
-  - zext_h_rv64_enc
-  - zext_or_truncate_to_sew
   - zf
   - zfa
-  - zfh_compare_instrs
-  - zfh_computational_instrs
-  - zfhinxmin_instrs
   - zfinx
-  - zfinx_f_instrs
-  - zfinx_misa_f_d_q_zero
-  - zfinx_mstatus_fs_zero
-  - zfinx_narrow_operands
-  - zfinx_narrow_result
-  - zfinx_x_regs
   - zhang
   - zhinx
-  - zhinx_x_regs
-  - zhinx_zfh_instrs
   - zhinxmin
   - zi
   - zic64b
@@ -227,176 +134,40 @@ MANUAL ONLY (NOT IN JSON):
   - zicbop
   - zicboz
   - ziccamoa
-  - ziccamoa_pma_amo_req
   - ziccamoc
-  - ziccamoc_pma_amo_req
   - ziccif
   - zicclsm
   - ziccrse
-  - ziccrse_pma_rsrv_req
   - zicfilp
-  - zicfilp_exception_priority
-  - zicfilp_forward_trap_async_exception
-  - zicfilp_forward_trap_async_interrupt
-  - zicfilp_forward_traps
-  - zicfilp_pelp_debug_mode
-  - zicfilp_pelp_trap
-  - zicfilp_pelp_trap_return
-  - zicfiss_atomic_swap
-  - zicfiss_c
-  - zicfiss_enc
-  - zicfiss_link_reg_func_enter
-  - zicfiss_link_reg_func_return
-  - zicfiss_m_menvcfg_sse
-  - zicfiss_not_active
-  - zicfiss_smode_xsse
-  - zicfiss_sse_access
-  - zicfiss_ssp_csr
-  - zicfiss_sspopchk_enc
-  - zicfiss_sspush_enc
-  - zicfiss_ssrdp_enc
-  - zicfiss_stack_compare
-  - zicfiss_u_senvcfg_sse
-  - zicfiss_vs_henvcfg_sse
-  - zicfiss_vu_henvcfg_senvcfg_sse
-  - zicflip_elp_lpad_expected
-  - zicflip_indirect_branch_lpad
-  - zicflip_lpad_alignment_exception
-  - zicflip_lpad_enabled_exception
-  - zicflip_lpad_enabled_instr_allowed
-  - zicflip_lpad_enc
-  - zicflip_lpad_expected
-  - zicflip_lpad_imm_enc
-  - zicflip_lpad_label
-  - zicflip_lpad_label_exception
-  - zicflip_lpad_no_sw_exception
   - zicntr
-  - zicntr_rdcycle_op
-  - zicntr_rdcycleh_op
-  - zicntr_rdinstret_op
-  - zicntr_rdinstreth_op
-  - zicntr_rdtime_op
-  - zicntr_rdtimeh_op
-  - zicntr_time_hart_sync
-  - zicsr_access
-  - zicsr_debug_illegal
-  - zicsr_higher_priv
-  - zicsr_illegal_acc
-  - zicsr_illegal_mode
-  - zicsr_rw
-  - zicsr_warl
-  - zicsr_wlrl
-  - zicsr_wlrl_exception
-  - zicsr_wpri_roz
-  - zicsr_zifencei_ztso
-  - zicwr_write_ro
   - zihintntl
   - zihintpause
   - zihpm
-  - zihpm_op_sz_mode_acc_count
-  - zihpm_op_sz_mode_acc_partition
-  - zihpm_op_sz_mode_acc_priv
-  - zihpm_op_sz_mode_acc_xlen32
   - zilsd
-  - zilsd_align4_atomic
-  - zilsd_align4_two_4byte
-  - zilsd_align8_atomic
-  - zilsd_align8_no_exc
-  - zilsd_bits_to_pair
-  - zilsd_c
-  - zilsd_ld_op
-  - zilsd_ld_resume_trap
-  - zilsd_ld_x0
-  - zilsd_reg_pairs
-  - zilsd_rvwmo_exc_misaligned
-  - zilsd_sd_op
-  - zilsd_sd_x0
-  - zimop_mop
   - zip
-  - zip_enc
-  - zip_op
   - zjid
-  - zk_impl_all
-  - zk_scalar_xreg_op
-  - zkn_impl_all
-  - zknd_shared_instr
-  - zkne_shared_instr
-  - zkr_seed_addr
-  - zks_impl_all
   - zkt
-  - zkt_impl_must_constant_latency
-  - zkt_optional_instr
   - zm
   - zmmul
-  - zmmul_misa_m
   - zp
   - zpm
   - ztso
-  - ztso_amo
-  - ztso_ld
-  - ztso_sd
-  - ztso_vect_mem
-  - zvbb_zvkb_zvkg_zvkned_zvknha_zvksed_zvksh_zvks_zvksc_zvksg_zvkt_depzve32x
-  - zvbc_sew64only
   - zve
   - zve32
   - zve32f
-  - zve32f_zve64f_dependent_f
-  - zve32f_zve64x_dependent_zve32x
   - zve32x
-  - zve32x_dependent_zicsr
-  - zve32x_zve64x_nsupport_freg
   - zve64
-  - zve64_eew64_nsupport_vmulh
-  - zve64_eew64_nsupport_vsmul
   - zve64d
-  - zve64d_dependent_zve64f
   - zve64f
-  - zve64f_dependent_zve32f_zve64x
   - zve64x
-  - zve_eew
-  - zve_nsupport_eew64_xlen32
-  - zve_precise_traps
-  - zve_xlen
   - zvfh
-  - zvfh_dependent_zve32f_zfhmin
-  - zvfh_eew16
-  - zvfh_instr
-  - zvfh_instr_cvt
   - zvfhmin
-  - zvfhmin_dependent_zve32f
   - zvkb
-  - zvkg_dataindeptiming
-  - zvkg_egw128b_elem32b
-  - zvkg_vl
-  - zvkg_vstart
   - zvknc
-  - zvkned_dataindeptiming
-  - zvkned_egw128b_elem32b
-  - zvkned_vl
-  - zvkned_vstart
   - zvkng
   - zvknh
-  - zvknha_sha256
-  - zvknha_zvknhb_dataindeptiming
-  - zvknha_zvknhb_sha256_egw128b_elem32b
-  - zvknha_zvknhb_vl
-  - zvknha_zvknhb_vstart
-  - zvknhb_impzvknha
-  - zvknhb_sha256_sha512
-  - zvknhb_sha512_egw256b_elem64b
-  - zvknhb_zvbc_zvkn_zvknc_zvkng_depzve64x
   - zvksc
-  - zvksed_dataindeptiming
-  - zvksed_egw128b_elem32b
-  - zvksed_vl
-  - zvksed_vstart
   - zvksg
-  - zvksh_dataindeptiming
-  - zvksh_egw256b_elem32b
-  - zvksh_vl
-  - zvksh_vstart
-  - zvksh_w
   - zvkt
   - zvl
   - zvl1024b
@@ -406,46 +177,25 @@ MANUAL ONLY (NOT IN JSON):
   - zvl512b
   - zvl64b
 
-NORMALIZATION NOTES:
-  RV32_Zdinx -> zdinx
-  rv32_c_f -> c_f
-  rv32_d_zfa -> d_zfa
-  rv32_high_access -> high_access
-  rv32_ssamoswap -> ssamoswap
-  rv64_lui -> lui
-  rv64_q_zfa -> q_zfa
-  rv64_ssamoswap -> ssamoswap
-  rv64_w_sex -> w_sex
-  rv64_x_sz -> x_sz
-  rv64_zbp -> zbp
-  rv_c_d -> c_d
-  rv_d_zfa -> d_zfa
-  rv_d_zfhmin -> d_zfhmin
-  rv_f_zfa -> f_zfa
-  rv_q_zfa -> q_zfa
-  rv_q_zfhmin -> q_zfhmin
-  rv_s -> s
-  rv_sdext -> sdext
-  rv_smrnmi -> smrnmi
-  rv_ssctr -> ssctr
-  rv_svinval -> svinval
-  rv_svinval_h -> svinval_h
-  rv_system -> system
-  rv_u -> u
-  rv_zabha_zacas -> zabha_zacas
-  rv_zbp -> zbp
-  rv_zfh_zfa -> zfh_zfa
-  rv_zibi -> zibi
-  rv_zicbo -> zicbo
-  rv_zvabd -> zvabd
-  rv_zvfbdot32f -> zvfbdot32f
-  rv_zvfofp4min -> zvfofp4min
-  rv_zvfofp8min -> zvfofp8min
-  rv_zvfqbdot8f -> zvfqbdot8f
-  rv_zvfqldot8f -> zvfqldot8f
-  rv_zvfwbdot16bf -> zvfwbdot16bf
-  rv_zvfwldot16bf -> zvfwldot16bf
-  rv_zvqbdot8i -> zvqbdot8i
-  rv_zvqdotq -> zvqdotq
-  rv_zvqldot8i -> zvqldot8i
-  rv_zvzip -> zvzip
+ALL OTHER MANUAL REFERENCES (Potential False Positives/Internal Labels):
+  - high_access
+  - lui
+  - rva20
+  - rva22
+  - rva23
+  - rvb23
+  - ssamoswap
+  - w_sex
+  - x_sz
+  - zabha_amocas
+  - zacas_rv32_amocas
+  - zacas_rv64_amocas
+  - zalasr_atomic_ordered
+  - zalasr_def
+  - zalasr_misaligned_exception
+  - zalasr_natural_align
+  - zalasr_signext_rd
+  - zawrs_stall_terminate
+  - zawrs_wrs
+  - zbb_rotate_semantics
+  ... and 132 more internal labels.
